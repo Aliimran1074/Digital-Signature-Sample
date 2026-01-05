@@ -1,0 +1,111 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>Digital Signature Banking Dashboard</title>
+  <style>
+    /* BASE STYLES */
+    body { font-family: Arial, sans-serif; margin:20px; background:#f5f5f5; }
+    h1 { text-align:center; color:#333; margin-bottom:20px; }
+
+    /* FLEX CONTAINER */
+    .container { 
+      display:flex; 
+      flex-wrap:wrap; 
+      gap:20px; 
+      justify-content:center; 
+    }
+
+    /* CARDS */
+    .card { 
+      background:#fff; 
+      padding:15px; 
+      border-radius:8px; 
+      box-shadow:0 0 5px #aaa; 
+      width:250px; 
+      min-width:220px;
+    }
+
+    /* INPUTS AND BUTTONS */
+    input, select, button { 
+      padding:8px 10px; 
+      margin:5px 0; 
+      width:100%; 
+      box-sizing:border-box;
+      border-radius:4px;
+      border:1px solid #ccc;
+    }
+
+    button { cursor:pointer; background:#007bff; color:#fff; border:none; transition:0.3s; }
+    button:hover { background:#0056b3; }
+
+    /* BADGES */
+    .badge { padding:3px 6px; border-radius:4px; margin-top:5px; display:inline-block; font-weight:bold; }
+    .safe { background:#c8f7c5; color:#256029; }
+    .bad { background:#f7c5c5; color:#802525; }
+
+    /* DIGITAL SIGNATURE BOX */
+    #demoData, #demoSignature { 
+      width:100%; 
+      height:100px; 
+      overflow:auto; 
+      font-family:monospace; 
+      background:#eee; 
+      padding:5px; 
+      border-radius:4px;
+      white-space:pre-wrap;
+      word-break: break-word;
+    }
+
+    /* MEDIA QUERIES FOR RESPONSIVENESS */
+    @media(max-width: 800px){
+      .container { flex-direction:column; align-items:center; }
+      .card { width:90%; max-width:400px; }
+    }
+
+  </style>
+</head>
+<body>
+
+<h1>Digital Signature Banking Dashboard</h1>
+
+<div class="container">
+
+  <!-- CREATE ACCOUNT -->
+  <div class="card">
+    <h3>Create Account</h3>
+    <input type="text" id="owner" placeholder="Enter Name">
+    <input type="number" id="balance" placeholder="Initial Balance">
+    <button onclick="createAccount()">Create Account</button>
+  </div>
+
+  <!-- ACCOUNTS LIST -->
+  <div class="card" style="flex:2; min-width:280px;">
+    <h3>Accounts</h3>
+    <div id="accounts"></div>
+  </div>
+
+  <!-- TAMPER ACCOUNT -->
+  <div class="card">
+    <h3>Tamper Account</h3>
+    <select id="tamperSelect"></select>
+    <button onclick="tamperSelectedAccount()">Tamper Selected Account</button>
+  </div>
+
+  <!-- DIGITAL SIGNATURE DEMO -->
+  <div class="card" style="flex:2; min-width:280px;">
+    <h3>Digital Signature Demo</h3>
+    <select id="signatureSelect"></select>
+    <button onclick="runSignatureDemo()">Show Signature & Verify</button>
+    <p><strong>Data:</strong></p>
+    <pre id="demoData"></pre>
+    <p><strong>Signature:</strong></p>
+    <pre id="demoSignature"></pre>
+    <div id="demoResult" class="badge"></div>
+  </div>
+
+</div>
+
+<script src="dashboard.js"></script>
+</body>
+</html>
